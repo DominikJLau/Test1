@@ -84,6 +84,8 @@ void usercontrol(void) {
     Left.spin(fwd,(leftPow * 0.12), volt);
     Right.spin(fwd,(rightPow * 0.12), volt);
 
+    
+
     wait(20, msec); 
   }
 }
