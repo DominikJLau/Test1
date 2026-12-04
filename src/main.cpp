@@ -84,6 +84,15 @@ void usercontrol(void) {
     Left.spin(fwd,(leftPow * 0.12), volt);
     Right.spin(fwd,(rightPow * 0.12), volt);
 
+    if(Controller.ButtonR1.pressing()){
+      Lift.spin(fwd);
+    }
+    else if(Controller.ButtonL1.pressing()) {
+      Lift.spin(reverse);
+    }
+    else{
+      Lift.stop();
+    }
     
 
     wait(20, msec); 
