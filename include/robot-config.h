@@ -10,6 +10,7 @@ extern motor BackRight;
 extern motor BackLeft;
 extern motor LiftRight;
 extern motor LiftLeft;
+extern motor Claw;
 
 extern motor_group Left;
 extern motor_group Right;

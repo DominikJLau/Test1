@@ -27,6 +27,10 @@ competition Competition;
 /*---------------------------------------------------------------------------*/
 
 void pre_auton(void) {
+  Lift.setStopping(hold);
+  Left.setStopping(brake);
+  Right.setStopping(brake);
+  Claw.setStopping(coast);
 
   // All activities that occur before the competition starts
   // Example: clearing encoders, setting servo positions, ...
@@ -84,16 +88,31 @@ void usercontrol(void) {
     Left.spin(fwd,(leftPow * 0.12), volt);
     Right.spin(fwd,(rightPow * 0.12), volt);
 
+    //Lift Motor Control:
+
     if(Controller.ButtonR1.pressing()){
-      Lift.spin(fwd);
+      Lift.spin(fwd, 100, percent);
     }
     else if(Controller.ButtonL1.pressing()) {
-      Lift.spin(reverse);
+      Lift.spin(reverse, 100, percent);
     }
     else{
       Lift.stop();
     }
     
+    // Claw Motor Control:
+
+    if(Controller.ButtonA.pressing()) {
+      Claw.setStopping(coast);
+      Claw.spin(forward, 100, percent);
+    }
+    else if (Controller.ButtonB.pressing()) {
+      Claw.spin(reverse, 100, percent);
+      Claw.setStopping(hold);
+    }
+    else {
+      Claw.stop();
+    }
 
     wait(20, msec); 
   }
